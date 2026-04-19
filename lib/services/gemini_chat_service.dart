@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:colorist_flutter_agentic_app_codelab/services/gemini_tools.dart';
 import 'package:colorist_ui/colorist_ui.dart';
 import 'package:firebase_ai/firebase_ai.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -27,6 +28,27 @@ class GeminiChatService {
       if (responseText != null) {
         logStateNotifier.logLlmText(responseText);
         chatStateNotifier.appendToMessage(llmMessage.id, responseText);
+      }
+
+      if (response.functionCalls.isNotEmpty) {
+        final geminiTools = ref.read(geminiToolsProvider);
+        final functionResultResponse = await chatSession.sendMessage(
+          Content.functionResponses([
+            for (final functionCall in response.functionCalls)
+              FunctionResponse(
+                functionCall.name,
+                geminiTools.handleFunctionCall(
+                  functionCall.name,
+                  functionCall.args,
+                ),
+              ),
+          ]),
+        );
+        final responseText = functionResultResponse.text;
+        if (responseText != null) {
+          logStateNotifier.logLlmText(responseText);
+          chatStateNotifier.appendToMessage(llmMessage.id, responseText);
+        }
       }
     } catch (e, st) {
       logStateNotifier.logError(e, st: st);

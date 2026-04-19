@@ -110,6 +110,25 @@ Gemini makes intelligent decisions about when to use functions based on:
 
 By providing clear function declarations and system instructions, you've set up Gemini to recognize color description requests as opportunities to call the set_color function.
 
+
+### Understanding the function calling pipeline
+
+Before diving into implementation, let's understand the complete function calling pipeline:
+
+#### The end-to-end flow
+1. **User input:** User describes a color in natural language (e.g., "forest green")
+2. **LLM processing:** Gemini analyzes the description and decides to call the set_color function
+3. **Function call generation:** Gemini creates a structured JSON with parameters (red, green, blue values)
+4. **Function call reception:** Your app receives this structured data from Gemini
+5. **Function execution:** Your app executes the function with the provided parameters
+6. **State update:** The function updates your app's state (changing the displayed color)
+7. **Response generation:** Your function returns results back to the LLM
+8. **Response incorporation:** The LLM incorporates these results into its final response
+9. **UI update:** Your UI reacts to the state change, displaying the new color
+
+The complete communication cycle is essential for proper LLM integration. When an LLM makes a function call, it doesn't simply send the request and move on. Instead, it waits for your application to execute the function and return results. The LLM then uses these results to formulate its final response, creating a natural conversation flow that acknowledges the actions taken.
+
+
 ---
 
 ## 📎 Resources
