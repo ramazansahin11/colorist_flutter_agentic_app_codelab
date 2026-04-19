@@ -61,6 +61,55 @@ Effective prompt engineering involves:
 
 The system prompt you've created transforms the generic capabilities of Gemini into a specialized color interpretation assistant that provides responses formatted specifically for your application's needs. This is a powerful pattern you can apply to many different domains and tasks.
 
+
+### Understanding function calling
+
+### What is function calling? 
+    
+Function calling (sometimes called "tool use") is a capability that allows an LLM to:
+
+1. Recognize when a user request would benefit from invoking a specific function
+
+2. Generate a structured JSON object with the parameters needed for that function
+
+3. Let your application execute the function with those parameters
+
+4. Receive the function's result and incorporate it into its response
+
+
+Rather than the LLM just describing what to do, function calling empowers the LLM to trigger concrete actions in your application.
+
+Why function calling matters for Flutter apps
+Function calling creates a powerful bridge between natural language and application features:
+
+1. **Direct action:** Users can describe what they want in natural language, and the app responds with concrete actions
+
+2. **Structured output:** The LLM produces clean, structured data rather than text that needs parsing
+
+3. **Complex operations:** Enables the LLM to access external data, perform calculations, or modify application state
+
+4. **Better user experience:** Creates seamless integration between conversation and functionality
+
+In your Colorist app, function calling allows users to say "I want a forest green" and have the UI immediately update with that color, without having to parse RGB values from text.
+
+### The function calling process
+Let's understand what happens when Gemini uses function calling:
+1. **Function selection:** The LLM decides if a function call would be helpful based on the user's request
+2. **Parameter generation:** The LLM generates parameter values that fit the function's schema
+3. **Function call format:** The LLM sends a structured function call object in its response
+4. **Application handling:** Your app would receive this call and execute the relevant function (implemented in the next step)
+5. **Response integration:** In multi-turn conversations, the LLM expects the function's result to be returned
+
+### Technical details: How Gemini decides when to use functions
+Gemini makes intelligent decisions about when to use functions based on:
+
+1. **User intent:** Whether the user's request would be best served by a function
+2. **Function relevance:** How well the available functions match the task
+3. **Parameter availability:** Whether it can confidently determine parameter values
+4. **System instructions**: Guidance from your system prompt about function usage
+
+By providing clear function declarations and system instructions, you've set up Gemini to recognize color description requests as opportunities to call the set_color function.
+
 ---
 
 ## 📎 Resources

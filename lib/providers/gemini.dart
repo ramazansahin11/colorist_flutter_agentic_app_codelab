@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:colorist_flutter_agentic_app_codelab/services/gemini_tools.dart';
 import 'package:firebase_ai/firebase_ai.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -17,10 +18,12 @@ Future<FirebaseApp> firebaseApp(Ref ref) =>
 Future<GenerativeModel> geminiModel(Ref ref) async {
   await ref.watch(firebaseAppProvider.future);
   final systemPrompt = await ref.watch(systemPromptProvider.future);
+  final geminiTools = ref.watch(geminiToolsProvider);
 
   final model = FirebaseAI.googleAI().generativeModel(
     model: 'gemini-2.5-flash-lite',
     systemInstruction: Content.system(systemPrompt),
+    tools: geminiTools.tools,
   );
   return model;
 }
