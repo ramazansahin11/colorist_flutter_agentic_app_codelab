@@ -85,7 +85,7 @@ final class GeminiModelProvider
   }
 }
 
-String _$geminiModelHash() => r'd4aaf971dab76dd9ab7cce803a435f06b4780aaf';
+String _$geminiModelHash() => r'9459ad6663aa84d8e02d765950fac6873bc583fe';
 
 @ProviderFor(chatSession)
 final chatSessionProvider = ChatSessionProvider._();
