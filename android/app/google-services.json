@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "31223382221",
+    "project_id": "colorist-flutter-agentic-app",
+    "storage_bucket": "colorist-flutter-agentic-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:31223382221:android:e58319c2eae414d46a2984",
+        "android_client_info": {
+          "package_name": "com.example.colorist_flutter_agentic_app_codelab"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAIOIGxiw2bcSUvJUp-x43WODR8-MM5OL4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
