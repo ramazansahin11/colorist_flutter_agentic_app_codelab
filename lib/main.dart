@@ -22,6 +22,9 @@ class MainApp extends ConsumerWidget {
       ),
       home: model.when(
         data: (data) => MainScreen(
+          notifyColorSelection: (color) {
+            ref.read(geminiChatServiceProvider).notifyColorSelection(color);
+          },
           conversationState: conversationState,
           sendMessage: (text) {
             ref.read(geminiChatServiceProvider).sendMessage(text);

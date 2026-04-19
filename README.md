@@ -222,6 +222,83 @@ When implementing streaming in your own LLM applications, consider these best pr
 8. Performance optimization: Minimize UI rebuilds during rapid stream updates
 
 The colorist_ui package implements many of these best practices for you, but they're important considerations for any streaming LLM implementation.
+
+### Understanding LLM Context Synchronization
+Traditional chatbots only respond to explicit user messages, creating a disconnect when users interact with the app through other means. LLM Context Synchronization addresses this limitation:
+
+### Why LLM Context Synchronization matters
+When users interact with your app through UI elements (like selecting a color from history), the LLM has no way of knowing what happened unless you explicitly tell it. LLM Context Synchronization:
+
+1. **Maintains context:** Keeps the LLM informed about all relevant user actions
+2. **Creates coherence:** Produces a cohesive experience where the LLM acknowledges UI interactions
+3. **Enhances intelligence:** Allows the LLM to respond appropriately to all user actions
+4. **Improves user experience:** Makes the entire application feel more integrated and responsive
+5. **Reduces user effort:** Eliminates the need for users to manually explain their UI actions
+
+In your Colorist app, when a user selects a color from history, you want Gemini to acknowledge this action and comment intelligently about the selected color, maintaining the illusion of a seamless, aware assistant.
+
+### How LLM Context Synchronization works
+
+Let's explore the technical details of how this synchronization works:
+
+#### Data Flow
+
+1. **User action:** User clicks a color in the history strip
+2. **UI event:** The MainScreen widget detects this selection
+3. **Callback execution:** The notifyColorSelection callback is triggered
+4. **Message creation:** A specially formatted message is created with the color data
+5. **LLM processing:** The message is sent to Gemini, which recognizes the format
+6. **Contextual response:** Gemini responds appropriately based on the system prompt
+7. UI update: The response appears in the chat, creating a cohesive experience
+
+#### Data serialization
+A key aspect of this approach is how you serialize the color data:
+
+'User selected color from history: ${json.encode(color.toLLMContextMap())}'
+
+The toLLMContextMap() method (provided by the colorist_ui package) converts a ColorData object into a map with key properties that the LLM can understand. This typically includes:
+- RGB values(red,green,blue)
+- Hex code representation
+- Any name or description associated with the color
+
+By formatting this data consistently and including it in the message, you ensure the LLM has all the information it needs to respond appropriately.
+
+### Broader applications of LLM Context Synchronization 
+This pattern of notifying the LLM about UI events has numerous applications beyond color selection:
+
+#### Other use cases
+1. **Filter changes:** Notify the LLM when users apply filters to data
+2. **Navigation events:** Inform the LLM when users navigate to different sections
+3. **Selection changes:** Update the LLM when users select items from lists or grids
+4. **Preference updates:** Tell the LLM when users change settings or preferences
+5. **Data manipulation:** Notify the LLM when users add, edit, or delete data
+
+In each case, the pattern remains the same:
+
+1. Detect the UI event
+2. Serialize relevant data
+3. Send a specially formatted notification to the LLM
+4. Guide the LLM to respond appropriately through the system prompt
+
+### Best practices for LLM Context Synchronization
+Based on your implementation, here are some best practices for effective LLM Context Synchronization:
+
+1. **Consistent formatting**
+Use a consistent format for notifications so the LLM can easily identify them:
+
+"User [action] [object]: [structured data]"
+
+2. **Rich context**
+Include enough detail in notifications for the LLM to respond intelligently. For colors, this means RGB values, hex codes, and any other relevant properties.
+
+3. **Clear instructions**
+Provide explicit instructions in the system prompt about how to handle notifications, ideally with examples.
+
+4. **Natural integration**
+Design notifications to flow naturally in the conversation, not as technical interruptions.
+
+5. **Selective notification**
+Only notify the LLM about actions that are relevant to the conversation. Not every UI event needs to be communicated.
 ---
 
 ## 📎 Resources
